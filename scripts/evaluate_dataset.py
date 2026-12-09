@@ -47,7 +47,21 @@ def _metrics_payload(metrics: BinaryMetrics, truth: set, predictions: set, unava
     }
 
 
+def _resolve_output_directory(output_dir: str | Path) -> Path:
+    """Resolve an output path and require it to remain under reports/."""
+    reports_root = (ROOT / "reports").resolve()
+    destination = Path(output_dir).expanduser().resolve()
+    try:
+        destination.relative_to(reports_root)
+    except ValueError as exc:
+        raise ValueError(
+            f"output_dir must be inside the repository reports directory: {reports_root}"
+        ) from exc
+    return destination
+
+
 def evaluate(output_dir: str | Path, *, include_videos: bool = True) -> dict[str, Any]:
+    destination = _resolve_output_directory(output_dir)
     manifest = json.loads((ROOT / "dataset_manifest.json").read_text(encoding="utf-8"))
     input_files = [
         ROOT / "sample_submissions" / item["file_type"] / item["file_name"]
@@ -60,7 +74,7 @@ def evaluate(output_dir: str | Path, *, include_videos: bool = True) -> dict[str
     pipeline = IntegrityPipeline(progress=print)
     run = pipeline.run(
         input_files,
-        output_dir,
+        destination,
         reference_dir=ref_dir if ref_dir.is_dir() else None,
     )
 
@@ -164,7 +178,6 @@ def evaluate(output_dir: str | Path, *, include_videos: bool = True) -> dict[str
         ],
         "reports": reports,
     }
-    destination = Path(output_dir)
     (destination / "evaluation_metrics.json").write_text(
         json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False) + "\n",
         encoding="utf-8",
