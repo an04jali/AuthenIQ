@@ -93,7 +93,9 @@ def test_json_report_follows_assessment_shape_and_keeps_known_locations():
 def test_json_is_deterministic_atomic_and_does_not_overwrite(tmp_path):
     reporter = JsonReporter()
     value = report()
-    assert reporter.render(value) == reporter.render(value)
+    first_render = reporter.render(value)
+    second_render = reporter.render(value)
+    assert first_render == second_render
     path = reporter.write(value, tmp_path, overwrite=False)
     original = path.read_text(encoding="utf-8")
     with pytest.raises(FileExistsError):
