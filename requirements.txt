@@ -1,0 +1,19 @@
+# Runtime dependencies (Python 3.12; CPU inference/indexing by default).
+# Upper bounds avoid silent major-version API breaks while allowing compatible
+# Windows wheels to be selected by pip.
+sentence-transformers>=3.0,<7.0
+faiss-cpu>=1.8,<2.0
+numpy>=1.26,<3.0
+scikit-learn>=1.5,<2.0
+PyMuPDF>=1.24,<3.0
+python-docx>=1.1,<2.0
+faster-whisper>=1.0,<2.0
+# faster-whisper 1.2.1 still passes metadata_errors to av.open(); PyAV 19
+# removed that argument. Keep the supported PyAV 18 API until upstream ships
+# a release that handles PyAV 19.
+av>=11,<19
+pydantic>=2.7,<3.0
+PyYAML>=6.0,<7.0
+
+# Test dependency
+pytest>=8.0,<10.0

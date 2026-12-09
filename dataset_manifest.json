@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0",
+  "dataset_name": "AuthenIQ Synthetic Content Integrity Evaluation Set",
+  "description": "Synthetic case studies and controlled integrity relationships. No student work, private data, or proprietary source text is included.",
+  "manifest_schema": {
+    "file_name": "Basename including the real extension; resolve under sample_submissions/<file_type>/.",
+    "file_type": "One of pdf, docx, mp4.",
+    "ground_truth_category": "Human-readable controlled role in the evaluation set.",
+    "expected_exact_matches": "List of {file_name, description, locations} for verbatim substantive passages; repeated assignment boilerplate is excluded.",
+    "expected_paraphrase_matches": "List of {file_name, description, locations} for same-meaning passages with distinct wording.",
+    "expected_cross_modal_matches": "List of {file_name, description, locations} linking video speech to written source text.",
+    "ai_style_sample": "Boolean identifying intentionally uniform LLM-style text; not ground truth of model authorship.",
+    "is_original": "Boolean for independently authored substantive text; shared assignment boilerplate is excluded.",
+    "is_degraded": "Boolean for intentionally invalid/unreadable input.",
+    "relationship_passage": "Actual passage text in this file used by a declared relationship, if applicable.",
+    "spoken_text": "Exact offline TTS script used to render an MP4 audio track, when applicable."
+  },
+  "generated_at": "2026-12-09T08:35:04.116482+00:00",
+  "reproducibility": {
+    "text_and_documents": "scripts/generate_synthetic_dataset.py; fixed source strings and deterministic document content",
+    "spoken_audio": "Windows System.Speech, Microsoft Zira Desktop, offline, rate 0",
+    "mp4_encoding": "PyAV 19.0.2; H.264 video + AAC audio; fixed colors and 10 fps",
+    "speech_voice": "Microsoft Zira Desktop (Windows System.Speech, offline)",
+    "video_durations_seconds": {
+      "pilot_readout.mp4": 22.62517,
+      "rain_garden_brief.mp4": 17.52068,
+      "tool_library_brief.mp4": 18.860907
+    },
+    "shared_boilerplate_group": "shared_synthetic_assignment_prompt_v1",
+    "boilerplate_text": "Assignment instructions: In a short case study, describe a community resource program, identify an operational bottleneck, propose one measurable intervention, and explain what evidence would show whether it worked. Use only the synthetic information supplied in this submission.",
+    "interpretation": "Declared exact/paraphrase/cross-modal relationships refer to substantive case-study passages. The common assignment prompt is boilerplate and is intentionally excluded from plagiarism ground truth."
+  },
+  "counts": {
+    "total_files": 13,
+    "pdf": 5,
+    "docx": 5,
+    "mp4": 3
+  },
+  "files": [
+    {
+      "file_name": "submission_001_exact_copy.docx",
+      "file_type": "docx",
+      "ground_truth_category": "deliberate_exact_copy",
+      "expected_exact_matches": [
+        {
+          "file_name": "submission_001_pilot_source.pdf",
+          "description": "Identical controlled pilot passage.",
+          "locations": {
+            "submission_001_pilot_source.pdf": "PDF page 2",
+            "submission_001_exact_copy.docx": "DOCX paragraph index 4"
+          }
+        }
+      ],
+      "expected_paraphrase_matches": [],
+      "expected_cross_modal_matches": [
+        {
+          "file_name": "pilot_readout.mp4",
+          "description": "The spoken recording reproduces the exact pilot passage also copied into this DOCX.",
+          "locations": {
+            "submission_001_exact_copy.docx": "DOCX paragraph index 4",
+            "pilot_readout.mp4": "Spoken passage approximately 00:00:00–00:00:22.6"
+          }
+        }
+      ],
+      "ai_style_sample": false,
+      "ai_style_generation_method": null,
+      "is_original": false,
+      "is_degraded": false,
+      "boilerplate_group": "shared_synthetic_assignment_prompt_v1",
+      "source_relationship_description": "Contains an exact copy of the declared pilot passage from the PDF source.",
+      "relationship_passage": "During the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening. Volunteer riders collected sealed boxes during fixed pickup windows and delivered them to nearby community fridges. Daily stock updates and clear temperature labels helped residents trust the program, while participating stores reported throwing away fewer meals.",
+      "spoken_text": null
+    },
+    {
+      "file_name": "submission_002_pilot_paraphrase.docx",
+      "file_type": "docx",
+      "ground_truth_category": "deliberate_paraphrase",
+      "expected_exact_matches": [],
+      "expected_paraphrase_matches": [
+        {
+          "file_name": "submission_001_pilot_source.pdf",
+          "description": "Same pilot process and outcome, paraphrased using distinct wording.",
+          "locations": {
+            "submission_001_pilot_source.pdf": "PDF page 2",
+            "submission_002_pilot_paraphrase.docx": "DOCX paragraph index 4"
+          }
+        },
+        {
+          "file_name": "submission_002_pilot_paraphrase.pdf",
+          "description": "Both passages independently paraphrase the same synthetic pilot process and reported outcome.",
+          "locations": {
+            "submission_002_pilot_paraphrase.pdf": "PDF page 2",
+            "submission_002_pilot_paraphrase.docx": "DOCX paragraph index 4"
+          }
+        }
+      ],
+      "expected_cross_modal_matches": [],
+      "ai_style_sample": false,
+      "ai_style_generation_method": null,
+      "is_original": false,
+      "is_degraded": false,
+      "boilerplate_group": "shared_synthetic_assignment_prompt_v1",
+      "source_relationship_description": "Paraphrase of the pilot source; wording differs from the PDF passage.",
+      "relationship_passage": "For eight weeks, nearby markets entered their unsold but safe items into one shared register every night. Volunteers then carried the sealed donations to community refrigerators at planned times. Fresh stock notices and temperature markings built resident confidence, while shops discarded less food.",
+      "spoken_text": null
+    },
+    {
+      "file_name": "submission_003_rain_gardens.docx",
+      "file_type": "docx",
+      "ground_truth_category": "independent_original",
+      "expected_exact_matches": [],
+      "expected_paraphrase_matches": [],
+      "expected_cross_modal_matches": [],
+      "ai_style_sample": false,
+      "ai_style_generation_method": null,
+      "is_original": true,
+      "is_degraded": false,
+      "boilerplate_group": "shared_synthetic_assignment_prompt_v1",
+      "source_relationship_description": "Independently authored synthetic rain-garden study.",
+      "relationship_passage": null,
+      "spoken_text": null
+    },
+    {
+      "file_name": "submission_004_repair_cafe.docx",
+      "file_type": "docx",
+      "ground_truth_category": "independent_original",
+      "expected_exact_matches": [],
+      "expected_paraphrase_matches": [],
+      "expected_cross_modal_matches": [],
+      "ai_style_sample": false,
+      "ai_style_generation_method": null,
+      "is_original": true,
+      "is_degraded": false,
+      "boilerplate_group": "shared_synthetic_assignment_prompt_v1",
+      "source_relationship_description": "Independently authored synthetic repair-cafe study.",
+      "relationship_passage": null,
+      "spoken_text": null
+    },
+    {
+      "file_name": "submission_005_seed_exchange.docx",
+      "file_type": "docx",
+      "ground_truth_category": "independent_original",
+      "expected_exact_matches": [],
+      "expected_paraphrase_matches": [],
+      "expected_cross_modal_matches": [],
+      "ai_style_sample": false,
+      "ai_style_generation_method": null,
+      "is_original": true,
+      "is_degraded": false,
+      "boilerplate_group": "shared_synthetic_assignment_prompt_v1",
+      "source_relationship_description": "Independently authored synthetic seed-exchange study.",
+      "relationship_passage": null,
+      "spoken_text": null
+    },
+    {
+      "file_name": "pilot_readout.mp4",
+      "file_type": "mp4",
+      "ground_truth_category": "cross_modal_exact_readout",
+      "expected_exact_matches": [],
+      "expected_paraphrase_matches": [],
+      "expected_cross_modal_matches": [
+        {
+          "file_name": "submission_001_pilot_source.pdf",
+          "description": "Spoken script exactly reproduces the source passage on PDF page 2.",
+          "locations": {
+            "submission_001_pilot_source.pdf": "PDF page 2",
+            "pilot_readout.mp4": "Spoken passage approximately 00:00:00–00:00:22.6"
+          }
+        },
+        {
+          "file_name": "submission_001_exact_copy.docx",
+          "description": "Spoken script exactly reproduces the pilot passage copied into DOCX paragraph 4.",
+          "locations": {
+            "submission_001_exact_copy.docx": "DOCX paragraph index 4",
+            "pilot_readout.mp4": "Spoken passage approximately 00:00:00–00:00:22.6"
+          }
+        }
+      ],
+      "ai_style_sample": false,
+      "ai_style_generation_method": null,
+      "is_original": false,
+      "is_degraded": false,
+      "boilerplate_group": null,
+      "source_relationship_description": "Offline TTS audio reads the source PDF pilot paragraph verbatim.",
+      "relationship_passage": "During the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening. Volunteer riders collected sealed boxes during fixed pickup windows and delivered them to nearby community fridges. Daily stock updates and clear temperature labels helped residents trust the program, while participating stores reported throwing away fewer meals.",
+      "spoken_text": "During the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening. Volunteer riders collected sealed boxes during fixed pickup windows and delivered them to nearby community fridges. Daily stock updates and clear temperature labels helped residents trust the program, while participating stores reported throwing away fewer meals."
+    },
+    {
+      "file_name": "rain_garden_brief.mp4",
+      "file_type": "mp4",
+      "ground_truth_category": "independent_original_spoken_sample",
+      "expected_exact_matches": [],
+      "expected_paraphrase_matches": [],
+      "expected_cross_modal_matches": [],
+      "ai_style_sample": false,
+      "ai_style_generation_method": null,
+      "is_original": true,
+      "is_degraded": false,
+      "boilerplate_group": null,
+      "source_relationship_description": "Independent synthetic spoken rain-garden case study.",
+      "relationship_passage": null,
+      "spoken_text": "A block of apartment buildings tested small rain gardens beside its parking lanes. Residents logged puddle depth after storms and took turns clearing leaves from the drains. The shallow planted beds held runoff briefly, and neighbors reported fewer flooded walkway corners."
+    },
+    {
+      "file_name": "tool_library_brief.mp4",
+      "file_type": "mp4",
+      "ground_truth_category": "independent_original_spoken_sample",
+      "expected_exact_matches": [],
+      "expected_paraphrase_matches": [],
+      "expected_cross_modal_matches": [],
+      "ai_style_sample": false,
+      "ai_style_generation_method": null,
+      "is_original": true,
+      "is_degraded": false,
+      "boilerplate_group": null,
+      "source_relationship_description": "Independent synthetic spoken tool-library case study.",
+      "relationship_passage": null,
+      "spoken_text": "The neighborhood tool library lends drills and repair kits from a staffed cabinet near the bus stop. A paper sign-out card records returns, while monthly volunteer checks identify worn parts. Members say shared access helps them finish small repairs without buying equipment they rarely use."
+    },
+    {
+      "file_name": "submission_001_pilot_source.pdf",
+      "file_type": "pdf",
+      "ground_truth_category": "original_source_for_copy_paraphrase_and_video",
+      "expected_exact_matches": [
+        {
+          "file_name": "submission_001_exact_copy.docx",
+          "description": "Identical controlled pilot passage.",
+          "locations": {
+            "submission_001_pilot_source.pdf": "PDF page 2",
+            "submission_001_exact_copy.docx": "DOCX paragraph index 4"
+          }
+        }
+      ],
+      "expected_paraphrase_matches": [
+        {
+          "file_name": "submission_002_pilot_paraphrase.pdf",
+          "description": "Same pilot process and reported outcome, restated with different wording.",
+          "locations": {
+            "submission_001_pilot_source.pdf": "PDF page 2",
+            "submission_002_pilot_paraphrase.pdf": "PDF page 2"
+          }
+        },
+        {
+          "file_name": "submission_002_pilot_paraphrase.docx",
+          "description": "Same pilot process and reported outcome, restated with different wording.",
+          "locations": {
+            "submission_001_pilot_source.pdf": "PDF page 2",
+            "submission_002_pilot_paraphrase.docx": "DOCX paragraph index 4"
+          }
+        },
+        {
+          "file_name": "submission_002_pilot_paraphrase.pdf",
+          "description": "Both passages independently paraphrase the same synthetic pilot process and reported outcome.",
+          "locations": {
+            "submission_002_pilot_paraphrase.pdf": "PDF page 2",
+            "submission_002_pilot_paraphrase.docx": "DOCX paragraph index 4"
+          }
+        }
+      ],
+      "expected_cross_modal_matches": [
+        {
+          "file_name": "pilot_readout.mp4",
+          "description": "The complete page-2 pilot passage is read aloud in the video.",
+          "locations": {
+            "submission_001_pilot_source.pdf": "PDF page 2",
+            "pilot_readout.mp4": "Spoken passage approximately 00:00:00–00:00:22.6"
+          }
+        }
+      ],
+      "ai_style_sample": false,
+      "ai_style_generation_method": null,
+      "is_original": true,
+      "is_degraded": false,
+      "boilerplate_group": "shared_synthetic_assignment_prompt_v1",
+      "source_relationship_description": "Original synthetic source passage on page 2; reused only in declared relationships.",
+      "relationship_passage": "During the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening. Volunteer riders collected sealed boxes during fixed pickup windows and delivered them to nearby community fridges. Daily stock updates and clear temperature labels helped residents trust the program, while participating stores reported throwing away fewer meals.",
+      "spoken_text": null
+    },
+    {
+      "file_name": "submission_002_pilot_paraphrase.pdf",
+      "file_type": "pdf",
+      "ground_truth_category": "deliberate_paraphrase",
+      "expected_exact_matches": [],
+      "expected_paraphrase_matches": [
+        {
+          "file_name": "submission_001_pilot_source.pdf",
+          "description": "Paraphrase of the source pilot passage.",
+          "locations": {
+            "submission_001_pilot_source.pdf": "PDF page 2",
+            "submission_002_pilot_paraphrase.pdf": "PDF page 2"
+          }
+        },
+        {
+          "file_name": "submission_002_pilot_paraphrase.docx",
+          "description": "Both passages independently paraphrase the same synthetic pilot process and reported outcome.",
+          "locations": {
+            "submission_002_pilot_paraphrase.pdf": "PDF page 2",
+            "submission_002_pilot_paraphrase.docx": "DOCX paragraph index 4"
+          }
+        }
+      ],
+      "expected_cross_modal_matches": [],
+      "ai_style_sample": false,
+      "ai_style_generation_method": null,
+      "is_original": false,
+      "is_degraded": false,
+      "boilerplate_group": "shared_synthetic_assignment_prompt_v1",
+      "source_relationship_description": "Paraphrase of the pilot source; paragraph is not verbatim.",
+      "relationship_passage": "Over the two-month trial, neighborhood shops recorded edible leftovers in a common log at closing time. A volunteer rota moved packed food to local fridges on scheduled routes. Current inventory notices and safe-temperature labels reassured residents, and the stores said fewer prepared meals ended up in the bin.",
+      "spoken_text": null
+    },
+    {
+      "file_name": "submission_003_cooling_roofs.pdf",
+      "file_type": "pdf",
+      "ground_truth_category": "independent_original",
+      "expected_exact_matches": [],
+      "expected_paraphrase_matches": [],
+      "expected_cross_modal_matches": [],
+      "ai_style_sample": false,
+      "ai_style_generation_method": null,
+      "is_original": true,
+      "is_degraded": false,
+      "boilerplate_group": "shared_synthetic_assignment_prompt_v1",
+      "source_relationship_description": "Independently authored synthetic cooling-roof study; no shared analytical passage.",
+      "relationship_passage": null,
+      "spoken_text": null
+    },
+    {
+      "file_name": "submission_004_llm_style.pdf",
+      "file_type": "pdf",
+      "ground_truth_category": "llm_style_original",
+      "expected_exact_matches": [],
+      "expected_paraphrase_matches": [],
+      "expected_cross_modal_matches": [],
+      "ai_style_sample": true,
+      "ai_style_generation_method": "AuthenIQ synthetic text authored in deliberately uniform LLM-like prose; no external model or API used.",
+      "is_original": true,
+      "is_degraded": false,
+      "boilerplate_group": "shared_synthetic_assignment_prompt_v1",
+      "source_relationship_description": "Deliberately uniform, polished LLM-style synthetic prose; not copied from another sample.",
+      "relationship_passage": null,
+      "spoken_text": null
+    },
+    {
+      "file_name": "submission_005_degraded.pdf",
+      "file_type": "pdf",
+      "ground_truth_category": "intentional_degraded_empty_pdf",
+      "expected_exact_matches": [],
+      "expected_paraphrase_matches": [],
+      "expected_cross_modal_matches": [],
+      "ai_style_sample": false,
+      "ai_style_generation_method": null,
+      "is_original": false,
+      "is_degraded": true,
+      "boilerplate_group": null,
+      "source_relationship_description": "Zero-byte PDF intentionally included to test graceful ingestion failure.",
+      "relationship_passage": null,
+      "spoken_text": null
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "dataset_name": "AuthenIQ Synthetic Content Integrity Evaluation Set",
+  "evaluation_universe": {
+    "spoken_files_successfully_transcribed": 3,
+    "unit": "unordered file pairs; each pair is evaluated once",
+    "written_document_pairs": 36,
+    "written_files_successfully_extracted": 9,
+    "written_video_pairs": 27
+  },
+  "failed_files": {
+    "submission_005_degraded.pdf": "Expected degraded input: zero-byte PDF; extraction rejected."
+  },
+  "generated_at": "2026-12-09T09:10:49.585580+00:00",
+  "input_count": 13,
+  "limitations": [
+    "The corpus is small, synthetic, and intentionally constructed; these metrics do not estimate real-world generalization.",
+    "Boilerplate lines are excluded by corpus repetition rules; formatting differences can alter filtering outcomes.",
+    "Overlapping chunks are aggregated into unordered document pairs, so these metrics do not measure passage-level localization quality."
+  ],
+  "metrics": {
+    "cross_modal": {
+      "candidate_count": 27,
+      "confusion_matrix": [
+        [
+          24,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "columns": [
+          "predicted_negative",
+          "predicted_positive"
+        ],
+        "rows": [
+          "actual_negative",
+          "actual_positive"
+        ]
+      },
+      "detected_relationships": [
+        [
+          "pilot_readout.mp4",
+          "submission_001_exact_copy.docx"
+        ],
+        [
+          "pilot_readout.mp4",
+          "submission_001_pilot_source.pdf"
+        ],
+        [
+          "rain_garden_brief.mp4",
+          "submission_003_rain_gardens.docx"
+        ]
+      ],
+      "f1": 0.8,
+      "false_negative": 0,
+      "false_positive": 1,
+      "false_positive_relationships": [
+        [
+          "rain_garden_brief.mp4",
+          "submission_003_rain_gardens.docx"
+        ]
+      ],
+      "ground_truth_relationship_count": 2,
+      "missed_relationships": [],
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "status": "measured",
+      "true_negative": 24,
+      "true_positive": 2,
+      "unavailable_ground_truth_relationships": []
+    },
+    "exact": {
+      "candidate_count": 36,
+      "confusion_matrix": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "columns": [
+          "predicted_negative",
+          "predicted_positive"
+        ],
+        "rows": [
+          "actual_negative",
+          "actual_positive"
+        ]
+      },
+      "detected_relationships": [
+        [
+          "submission_001_exact_copy.docx",
+          "submission_001_pilot_source.pdf"
+        ]
+      ],
+      "f1": 1.0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "false_positive_relationships": [],
+      "ground_truth_relationship_count": 1,
+      "missed_relationships": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "status": "measured",
+      "true_negative": 35,
+      "true_positive": 1,
+      "unavailable_ground_truth_relationships": []
+    },
+    "paraphrase_semantic": {
+      "candidate_count": 36,
+      "confusion_matrix": [
+        [
+          33,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "columns": [
+          "predicted_negative",
+          "predicted_positive"
+        ],
+        "rows": [
+          "actual_negative",
+          "actual_positive"
+        ]
+      },
+      "detected_relationships": [],
+      "f1": 0.0,
+      "false_negative": 3,
+      "false_positive": 0,
+      "false_positive_relationships": [],
+      "ground_truth_relationship_count": 3,
+      "missed_relationships": [
+        [
+          "submission_001_pilot_source.pdf",
+          "submission_002_pilot_paraphrase.docx"
+        ],
+        [
+          "submission_001_pilot_source.pdf",
+          "submission_002_pilot_paraphrase.pdf"
+        ],
+        [
+          "submission_002_pilot_paraphrase.docx",
+          "submission_002_pilot_paraphrase.pdf"
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "status": "measured",
+      "true_negative": 33,
+      "true_positive": 0,
+      "unavailable_ground_truth_relationships": []
+    },
+    "peer_union": {
+      "candidate_count": 36,
+      "confusion_matrix": [
+        [
+          32,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "columns": [
+          "predicted_negative",
+          "predicted_positive"
+        ],
+        "rows": [
+          "actual_negative",
+          "actual_positive"
+        ]
+      },
+      "detected_relationships": [
+        [
+          "submission_001_exact_copy.docx",
+          "submission_001_pilot_source.pdf"
+        ]
+      ],
+      "f1": 0.4,
+      "false_negative": 3,
+      "false_positive": 0,
+      "false_positive_relationships": [],
+      "ground_truth_relationship_count": 4,
+      "missed_relationships": [
+        [
+          "submission_001_pilot_source.pdf",
+          "submission_002_pilot_paraphrase.docx"
+        ],
+        [
+          "submission_001_pilot_source.pdf",
+          "submission_002_pilot_paraphrase.pdf"
+        ],
+        [
+          "submission_002_pilot_paraphrase.docx",
+          "submission_002_pilot_paraphrase.pdf"
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.25,
+      "status": "measured",
+      "true_negative": 32,
+      "true_positive": 1,
+      "unavailable_ground_truth_relationships": []
+    }
+  },
+  "publication_note": "Sanitized publication copy. Metric values and thresholds are copied unchanged from the local evaluation output; absolute paths and embedded per-document report payloads are omitted.",
+  "schema_version": "1.0",
+  "successful_files": [
+    "pilot_readout.mp4",
+    "rain_garden_brief.mp4",
+    "submission_001_exact_copy.docx",
+    "submission_001_pilot_source.pdf",
+    "submission_002_pilot_paraphrase.docx",
+    "submission_002_pilot_paraphrase.pdf",
+    "submission_003_cooling_roofs.pdf",
+    "submission_003_rain_gardens.docx",
+    "submission_004_llm_style.pdf",
+    "submission_004_repair_cafe.docx",
+    "submission_005_seed_exchange.docx",
+    "tool_library_brief.mp4"
+  ],
+  "thresholds": {
+    "candidate_limit": 10,
+    "cross_modal": 0.76,
+    "exact_min_characters": 30,
+    "semantic_external": 0.78,
+    "semantic_peer": 0.78
+  },
+  "unscored_signals": {
+    "ai_content_indicator": "One deliberately LLM-style sample is not enough labeled data to calculate classification metrics; scores are indicators, not authorship labels.",
+    "external_similarity": "No external reference corpus or external-reference ground truth was supplied."
+  },
+  "video_processing": "included"
+}

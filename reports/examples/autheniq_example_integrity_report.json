@@ -1,0 +1,212 @@
+{
+  "document_id": "doc_3785ce6f460d94fc60a3efbc",
+  "explanations": "Written-to-spoken cross-modal candidate (90.0%): submission_001_exact_copy.docx, paragraph index 4 contains “During the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening. Volunteer riders collected sealed boxes during fixed pickup windows and delive…”; compared with pilot_readout.mp4, 00:00:00.000–00:00:06.480 containing “During the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening.”. Written DOCX passage and spoken MP4 transcript have cosine similarity 0.8998 (threshold 0.7600). Transcript recognition errors and partial passage overlap can affect this estimate; review both passages. Speech-recognition transcription may contain wording errors, and the semantic match may cover only part of either passage.\nExact normalized passage match (100.0%): submission_001_exact_copy.docx, paragraph index 4 contains “During the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening. Volunteer riders collected sealed boxes during fixed pickup windows and delive…”; compared with submission_001_pilot_source.pdf, page 2 containing “Case analysis During the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening. Volunteer riders collected sealed boxes during fixed pickup wind…”. An exact normalized passage of 364 characters was found: 'during the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening. volunteer riders collected sealed boxes during fixed pickup windows and delivered them to nearby community fridges. daily stock updates and clear temperature labels helped residents trust the program, while participating stores reported throwing away fewer meals.'. Original source chunks are retained as the passages.\nExact normalized passage match (100.0%): submission_001_exact_copy.docx, paragraph index 4 contains “During the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening. Volunteer riders collected sealed boxes during fixed pickup windows and delive…”; compared with pilot_readout.mp4, 00:00:00.000–00:00:06.480 containing “During the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening.”. An exact normalized passage of 100 characters was found: 'during the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening.'. Original source chunks are retained as the passages.\nExact normalized passage match (100.0%): submission_001_exact_copy.docx, paragraph index 4 contains “During the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening. Volunteer riders collected sealed boxes during fixed pickup windows and delive…”; compared with pilot_readout.mp4, 00:00:06.480–00:00:13.440 containing “Volunteer riders collected sealed boxes during fixed pickup windows and delivered them to nearby community fridges.”. An exact normalized passage of 115 characters was found: 'volunteer riders collected sealed boxes during fixed pickup windows and delivered them to nearby community fridges.'. Original source chunks are retained as the passages.\nExact normalized passage match (100.0%): submission_001_exact_copy.docx, paragraph index 4 contains “During the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening. Volunteer riders collected sealed boxes during fixed pickup windows and delive…”; compared with pilot_readout.mp4, 00:00:13.440–00:00:18.320 containing “Daily stock updates and clear temperature labels helped residents trust the program,”. An exact normalized passage of 84 characters was found: 'daily stock updates and clear temperature labels helped residents trust the program,'. Original source chunks are retained as the passages.\nExact normalized passage match (100.0%): submission_001_exact_copy.docx, paragraph index 4 contains “During the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening. Volunteer riders collected sealed boxes during fixed pickup windows and delive…”; compared with pilot_readout.mp4, 00:00:18.320–00:00:22.700 containing “while participating stores reported throwing away fewer meals.”. An exact normalized passage of 62 characters was found: 'while participating stores reported throwing away fewer meals.'. Original source chunks are retained as the passages.\nInsufficient evidence for this heuristic: need at least 100 words and 3 sentence-like units. This is not a calibrated probability or an authorship verdict.\nAI-content indicators are separate from plagiarism evidence and do not affect the overall integrity risk level.",
+  "external_matches": [],
+  "generated_at": "2026-12-09T09:10:49.035048Z",
+  "metadata": {
+    "ai_content_features": {
+      "lexical_diversity": 0.8831168831168831,
+      "repeated_ngram_rate": 0.0,
+      "sentence_count": 5,
+      "sentence_length_coefficient_of_variation": 0.33766233766233766,
+      "token_repetition_rate": 0.11688311688311692,
+      "word_count": 77
+    },
+    "boilerplate_units_removed": 6,
+    "document_name": "submission_001_exact_copy.docx",
+    "document_names": {
+      "doc_06745dd1423200799a7acacb": "rain_garden_brief.mp4",
+      "doc_0b7d0d717b4e215040ffff69": "submission_004_repair_cafe.docx",
+      "doc_1e86515874a11ef791b807fe": "submission_004_llm_style.pdf",
+      "doc_23e87bfee83452ef264aabd3": "submission_005_degraded.pdf",
+      "doc_3785ce6f460d94fc60a3efbc": "submission_001_exact_copy.docx",
+      "doc_41874bbcd2a868bb4e8c98b7": "tool_library_brief.mp4",
+      "doc_4b89111e9c536eacc50b4317": "submission_001_pilot_source.pdf",
+      "doc_5478183cc1193ff4613797cd": "submission_003_cooling_roofs.pdf",
+      "doc_832ff19ee4b2dee81c0882b1": "submission_005_seed_exchange.docx",
+      "doc_a2728b2e8bb6ddc6d8851124": "submission_003_rain_gardens.docx",
+      "doc_b2a97b539d7ce69c5bd63a3e": "submission_002_pilot_paraphrase.docx",
+      "doc_caf17fefa44060ac66fc987b": "pilot_readout.mp4",
+      "doc_cbafa38fd8bdaa1a22a0770c": "submission_002_pilot_paraphrase.pdf"
+    },
+    "external_sources": {},
+    "extraction_success": true,
+    "file_type": "docx",
+    "peer_similarity_by_document": {
+      "doc_4b89111e9c536eacc50b4317": 69.33333333333333,
+      "doc_caf17fefa44060ac66fc987b": 69.33333333333333
+    },
+    "pipeline_warnings": [],
+    "risk_calculation": "Risk level uses max(peer similarity percentage, external similarity percentage); the AI-content indicator is excluded.",
+    "thresholds": {
+      "candidate_limit": 10,
+      "cross_modal": 0.76,
+      "exact_min_characters": 30,
+      "semantic_external": 0.78,
+      "semantic_peer": 0.78
+    }
+  },
+  "multimodal_matches": [
+    {
+      "explanation": "Written DOCX passage and spoken MP4 transcript have cosine similarity 0.8998 (threshold 0.7600). Transcript recognition errors and partial passage overlap can affect this estimate; review both passages.",
+      "location": {
+        "matched_end_seconds": 6.48,
+        "matched_page": null,
+        "matched_paragraph_index": null,
+        "matched_start_seconds": 0.0,
+        "matched_timestamp": "00:00:00.000 - 00:00:06.480",
+        "query_end_seconds": null,
+        "query_page": null,
+        "query_paragraph_index": 4,
+        "query_start_seconds": null,
+        "query_timestamp": null,
+        "status": "available"
+      },
+      "match_type": "cross_modal",
+      "matched_document_id": "doc_caf17fefa44060ac66fc987b",
+      "matched_file": "pilot_readout.mp4",
+      "matched_passage": "During the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening.",
+      "query_document_id": "doc_3785ce6f460d94fc60a3efbc",
+      "query_file": "submission_001_exact_copy.docx",
+      "query_passage": "During the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening. Volunteer riders collected sealed boxes during fixed pickup windows and delivered them to nearby community fridges. Daily stock updates and clear temperature labels helped residents trust the program, while participating stores reported throwing away fewer meals.",
+      "similarity_score": 0.8997952938079834,
+      "source_name": null
+    }
+  ],
+  "peer_matches": [
+    {
+      "explanation": "An exact normalized passage of 364 characters was found: 'during the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening. volunteer riders collected sealed boxes during fixed pickup windows and delivered them to nearby community fridges. daily stock updates and clear temperature labels helped residents trust the program, while participating stores reported throwing away fewer meals.'. Original source chunks are retained as the passages.",
+      "location": {
+        "matched_end_seconds": null,
+        "matched_page": 2,
+        "matched_paragraph_index": null,
+        "matched_start_seconds": null,
+        "matched_timestamp": null,
+        "query_end_seconds": null,
+        "query_page": null,
+        "query_paragraph_index": 4,
+        "query_start_seconds": null,
+        "query_timestamp": null,
+        "status": "available"
+      },
+      "match_type": "exact",
+      "matched_document_id": "doc_4b89111e9c536eacc50b4317",
+      "matched_file": "submission_001_pilot_source.pdf",
+      "matched_passage": "Case analysis During the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening. Volunteer riders collected sealed boxes during fixed pickup windows and delivered them to nearby community fridges. Daily stock updates and clear temperature labels helped residents trust the program, while participating stores reported throwing away fewer meals.",
+      "query_document_id": "doc_3785ce6f460d94fc60a3efbc",
+      "query_file": "submission_001_exact_copy.docx",
+      "query_passage": "During the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening. Volunteer riders collected sealed boxes during fixed pickup windows and delivered them to nearby community fridges. Daily stock updates and clear temperature labels helped residents trust the program, while participating stores reported throwing away fewer meals.",
+      "similarity_score": 1.0,
+      "source_name": null
+    },
+    {
+      "explanation": "An exact normalized passage of 100 characters was found: 'during the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening.'. Original source chunks are retained as the passages.",
+      "location": {
+        "matched_end_seconds": 6.48,
+        "matched_page": null,
+        "matched_paragraph_index": null,
+        "matched_start_seconds": 0.0,
+        "matched_timestamp": "00:00:00.000 - 00:00:06.480",
+        "query_end_seconds": null,
+        "query_page": null,
+        "query_paragraph_index": 4,
+        "query_start_seconds": null,
+        "query_timestamp": null,
+        "status": "available"
+      },
+      "match_type": "exact",
+      "matched_document_id": "doc_caf17fefa44060ac66fc987b",
+      "matched_file": "pilot_readout.mp4",
+      "matched_passage": "During the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening.",
+      "query_document_id": "doc_3785ce6f460d94fc60a3efbc",
+      "query_file": "submission_001_exact_copy.docx",
+      "query_passage": "During the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening. Volunteer riders collected sealed boxes during fixed pickup windows and delivered them to nearby community fridges. Daily stock updates and clear temperature labels helped residents trust the program, while participating stores reported throwing away fewer meals.",
+      "similarity_score": 1.0,
+      "source_name": null
+    },
+    {
+      "explanation": "An exact normalized passage of 115 characters was found: 'volunteer riders collected sealed boxes during fixed pickup windows and delivered them to nearby community fridges.'. Original source chunks are retained as the passages.",
+      "location": {
+        "matched_end_seconds": 13.44,
+        "matched_page": null,
+        "matched_paragraph_index": null,
+        "matched_start_seconds": 6.48,
+        "matched_timestamp": "00:00:06.480 - 00:00:13.440",
+        "query_end_seconds": null,
+        "query_page": null,
+        "query_paragraph_index": 4,
+        "query_start_seconds": null,
+        "query_timestamp": null,
+        "status": "available"
+      },
+      "match_type": "exact",
+      "matched_document_id": "doc_caf17fefa44060ac66fc987b",
+      "matched_file": "pilot_readout.mp4",
+      "matched_passage": "Volunteer riders collected sealed boxes during fixed pickup windows and delivered them to nearby community fridges.",
+      "query_document_id": "doc_3785ce6f460d94fc60a3efbc",
+      "query_file": "submission_001_exact_copy.docx",
+      "query_passage": "During the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening. Volunteer riders collected sealed boxes during fixed pickup windows and delivered them to nearby community fridges. Daily stock updates and clear temperature labels helped residents trust the program, while participating stores reported throwing away fewer meals.",
+      "similarity_score": 1.0,
+      "source_name": null
+    },
+    {
+      "explanation": "An exact normalized passage of 84 characters was found: 'daily stock updates and clear temperature labels helped residents trust the program,'. Original source chunks are retained as the passages.",
+      "location": {
+        "matched_end_seconds": 18.32,
+        "matched_page": null,
+        "matched_paragraph_index": null,
+        "matched_start_seconds": 13.44,
+        "matched_timestamp": "00:00:13.440 - 00:00:18.320",
+        "query_end_seconds": null,
+        "query_page": null,
+        "query_paragraph_index": 4,
+        "query_start_seconds": null,
+        "query_timestamp": null,
+        "status": "available"
+      },
+      "match_type": "exact",
+      "matched_document_id": "doc_caf17fefa44060ac66fc987b",
+      "matched_file": "pilot_readout.mp4",
+      "matched_passage": "Daily stock updates and clear temperature labels helped residents trust the program,",
+      "query_document_id": "doc_3785ce6f460d94fc60a3efbc",
+      "query_file": "submission_001_exact_copy.docx",
+      "query_passage": "During the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening. Volunteer riders collected sealed boxes during fixed pickup windows and delivered them to nearby community fridges. Daily stock updates and clear temperature labels helped residents trust the program, while participating stores reported throwing away fewer meals.",
+      "similarity_score": 1.0,
+      "source_name": null
+    },
+    {
+      "explanation": "An exact normalized passage of 62 characters was found: 'while participating stores reported throwing away fewer meals.'. Original source chunks are retained as the passages.",
+      "location": {
+        "matched_end_seconds": 22.7,
+        "matched_page": null,
+        "matched_paragraph_index": null,
+        "matched_start_seconds": 18.32,
+        "matched_timestamp": "00:00:18.320 - 00:00:22.700",
+        "query_end_seconds": null,
+        "query_page": null,
+        "query_paragraph_index": 4,
+        "query_start_seconds": null,
+        "query_timestamp": null,
+        "status": "available"
+      },
+      "match_type": "exact",
+      "matched_document_id": "doc_caf17fefa44060ac66fc987b",
+      "matched_file": "pilot_readout.mp4",
+      "matched_passage": "while participating stores reported throwing away fewer meals.",
+      "query_document_id": "doc_3785ce6f460d94fc60a3efbc",
+      "query_file": "submission_001_exact_copy.docx",
+      "query_passage": "During the eight-week pilot, local grocers listed safe surplus food in a shared ledger each evening. Volunteer riders collected sealed boxes during fixed pickup windows and delivered them to nearby community fridges. Daily stock updates and clear temperature labels helped residents trust the program, while participating stores reported throwing away fewer meals.",
+      "similarity_score": 1.0,
+      "source_name": null
+    }
+  ],
+  "schema_version": "1.0",
+  "scores": {
+    "ai_content_indicator_score": null,
+    "ai_content_indicator_status": "insufficient_evidence",
+    "ai_generated_probability": null,
+    "external_similarity_percentage": 0.0,
+    "peer_similarity_percentage": 69.33333333333333
+  },
+  "total_integrity_risk": "HIGH"
+}

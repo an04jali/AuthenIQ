@@ -1,0 +1,32 @@
+# Tunable starting thresholds; calibrate with the evaluation dataset.
+similarity:
+  exact_min_characters: 30
+  semantic_peer: 0.78
+  semantic_external: 0.78
+  cross_modal: 0.76
+  candidate_limit: 10
+
+boilerplate:
+  min_document_ratio: 0.60
+  min_documents: 3
+  min_line_length: 12
+
+integrity_risk:
+  low_max: 30.0
+  medium_max: 65.0
+
+# AI-content values are uncalibrated surface-pattern indicators, not probabilities.
+ai_likelihood:
+  min_words: 100
+  min_sentences: 3
+  repetition_ngram_size: 3
+  sentence_length_cv_saturation: 1.0
+  repeated_trigram_saturation: 0.20
+  token_repetition_saturation: 0.55
+  weights:
+    sentence_length_regularity: 0.35
+    repeated_ngram_rate: 0.40
+    token_repetition_rate: 0.25
+  # Preserve the Phase 1 band values, now explicitly used as indicator bands.
+  low_max: 35.0
+  high_min: 70.0

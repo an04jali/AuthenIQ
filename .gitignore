@@ -1,0 +1,62 @@
+# Python bytecode and test/lint caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+
+# Model and Hugging Face caches
+models/
+model_cache/
+.cache/
+cache/
+**/.cache/
+**/huggingface/
+**/sentence_transformers/
+
+# Generated indexes and runtime artifacts
+data/indexes/
+data/processed/
+data/tmp/
+data/temp/
+*.faiss
+*.index
+*.pkl
+*.pickle
+*.wav
+*.mp3
+*.m4a
+*.tmp
+
+# Generated report runs are ignored; selected sanitized examples are whitelisted below.
+reports/*
+!reports/examples/
+reports/examples/*
+!reports/examples/autheniq_evaluation_metrics.json
+!reports/examples/autheniq_example_integrity_report.json
+!reports/examples/autheniq_example_integrity_report.md
+
+# Rendered pages from the supplied assessment PDF; not project deliverables
+.phase6_pdf_review/
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+Desktop.ini
