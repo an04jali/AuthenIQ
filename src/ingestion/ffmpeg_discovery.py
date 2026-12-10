@@ -7,6 +7,11 @@ from pathlib import Path
 import shutil
 
 
+def _executable_filename(tool: str) -> str:
+    """Return the native executable filename for the current platform."""
+    return f"{tool}.exe" if os.name == "nt" else tool
+
+
 def discover_ffmpeg_tools(
     ffmpeg_path: str | None = None,
     ffprobe_path: str | None = None,
@@ -23,7 +28,6 @@ def discover_ffmpeg_tools(
         resolved_ffmpeg = (
             os.environ.get("AUTHENIQ_FFMPEG_PATH")
             or shutil.which("ffmpeg")
-            or shutil.which("ffmpeg.exe")
         )
     if ffprobe_path:
         resolved_ffprobe = ffprobe_path
@@ -31,7 +35,6 @@ def discover_ffmpeg_tools(
         resolved_ffprobe = (
             os.environ.get("AUTHENIQ_FFPROBE_PATH")
             or shutil.which("ffprobe")
-            or shutil.which("ffprobe.exe")
         )
 
     candidate_dirs: list[Path] = []
@@ -59,11 +62,11 @@ def discover_ffmpeg_tools(
 
     for directory in candidate_dirs:
         if resolved_ffmpeg is None:
-            candidate = directory / ("ffmpeg.exe" if os.name == "nt" else "ffmpeg")
+            candidate = directory / _executable_filename("ffmpeg")
             if candidate.is_file():
                 resolved_ffmpeg = str(candidate)
         if resolved_ffprobe is None:
-            candidate = directory / ("ffprobe.exe" if os.name == "nt" else "ffprobe")
+            candidate = directory / _executable_filename("ffprobe")
             if candidate.is_file():
                 resolved_ffprobe = str(candidate)
     return resolved_ffmpeg, resolved_ffprobe

@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 from src.ingestion.ffmpeg_discovery import discover_ffmpeg_tools
@@ -23,8 +24,9 @@ def test_environment_paths_are_discovered(monkeypatch, tmp_path):
 
 
 def test_configured_directory_finds_both_tools(monkeypatch, tmp_path):
-    ffmpeg = tmp_path / "ffmpeg.exe"
-    ffprobe = tmp_path / "ffprobe.exe"
+    suffix = ".exe" if os.name == "nt" else ""
+    ffmpeg = tmp_path / f"ffmpeg{suffix}"
+    ffprobe = tmp_path / f"ffprobe{suffix}"
     ffmpeg.touch()
     ffprobe.touch()
     monkeypatch.setenv("AUTHENIQ_FFMPEG_DIR", str(tmp_path))
