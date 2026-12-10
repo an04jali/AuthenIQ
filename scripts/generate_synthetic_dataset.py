@@ -435,10 +435,10 @@ def main() -> int:
     if args.check_only:
         print(f"PyAV {av.__version__}; H.264 and AAC encoders available.")
         print("Windows SAPI voice: Microsoft Zira Desktop (checked at synthesis time).")
-        return 0
-    result = generate()
-    print(f"Generated {result['counts']['total_files']} synthetic files under {OUTPUT}")
-    print(f"Manifest: {MANIFEST}")
+    else:
+        result = generate()
+        print(f"Generated {result['counts']['total_files']} synthetic files under {OUTPUT}")
+        print(f"Manifest: {MANIFEST}")
     return 0
 
 
