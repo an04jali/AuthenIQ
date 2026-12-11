@@ -2,7 +2,7 @@
 
 ## Current measured run
 
-The synthetic set has 13 files: 5 PDFs, 5 DOCX files and 3 short MP4 clips. It includes an exact copied pair, three paraphrase pairs, two distinct written sources for the same spoken passage, independent samples, one labeled LLM-style sample and one zero-byte PDF. The manifest now declares both the PDF and DOCX copies that are actually present in the pilot audio. See `dataset_manifest.json` for locations.
+The synthetic set has 13 files: 5 PDFs, 5 DOCX files and 3 short MP4 clips. It includes an exact copied pair, three paraphrase pairs, two distinct written sources for the same spoken passage, independent samples, one labeled LLM-style sample and one zero-byte PDF. The manifest now declares both the PDF and DOCX copies that are actually present in the pilot audio. See `sample_submissions_v5/dataset_manifest.json` for locations.
 
 The final evaluation used real `sentence-transformers/all-MiniLM-L6-v2` embeddings and Faster-Whisper `base` on all 13 inputs. Nine written submissions and all three videos were processed; the intentional empty PDF failed as expected. The text candidate universe has 36 unordered written-document pairs; the cross-modal universe has 27 written/video pairs. Machine-readable output: `reports/final_quality_review_final/evaluation_metrics.json`.
 

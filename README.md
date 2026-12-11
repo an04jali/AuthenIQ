@@ -76,13 +76,13 @@ Sentence Transformers and Faster-Whisper downloads can require hundreds of megab
 ### One file
 
 ```bat
-python run_integrity_check.py --input_file "sample_submissions\pdf\submission_001_pilot_source.pdf" --output_dir "reports\single"
+python run_integrity_check.py --input_file "sample_submissions_v5\sample_submissions\pdf\submission_001_pilot_source.pdf" --output_dir "reports\single"
 ```
 
 ### Directory batch
 
 ```bat
-python run_integrity_check.py --input_dir "sample_submissions" --output_dir "reports\synthetic_batch"
+python run_integrity_check.py --input_dir "sample_submissions_v5\sample_submissions" --output_dir "reports\synthetic_batch"
 ```
 
 ### Explicit files, local references, and retained run index
@@ -101,14 +101,36 @@ For each input, AuthenIQ writes `<stable-document-id>_integrity_report.json` and
 
 ## Synthetic data and evaluation
 
-The root `sample_submissions/` contains 5 PDFs (one intentional zero-byte degraded input), 5 DOCX files, and 3 spoken MP4 clips. Its [dataset_manifest.json](dataset_manifest.json) records exact, paraphrase, and cross-modal relationships and designations. The MP4s were synthesized offline using Windows System.Speech and encoded with PyAV H.264/AAC. No private or proprietary source text is included.
+`sample_submissions_v5/` is AuthenIQ's official evaluation dataset. Its `sample_submissions/` subdirectory contains 5 PDFs (one intentional zero-byte degraded input), 5 DOCX files, and 3 spoken MP4 clips. The [V5 dataset manifest](sample_submissions_v5/dataset_manifest.json) records the files and ground-truth relationships. The MP4s were synthesized offline using Windows System.Speech and encoded with PyAV H.264/AAC. No private or proprietary source text is included.
 
-Regenerate and validate data on Windows:
+### Activate the environment
+
+From the repository root in Windows CMD, activate the project environment before running commands below:
 
 ```bat
-python scripts\generate_synthetic_dataset.py
-python scripts\validate_synthetic_dataset.py
+.venv\Scripts\activate.bat
 ```
+
+### Validate the official dataset
+
+The normal, non-destructive validation command checks the V5 files and manifest without regenerating the dataset:
+
+```bat
+python sample_submissions_v5\validate_dataset.py
+```
+
+The validator writes `sample_submissions_v5\validation_report.json` and `sample_submissions_v5\VALIDATION_REPORT.md` by default. Optional `--json-report` and `--markdown-report` arguments can direct those reports elsewhere.
+
+### Optional dataset regeneration
+
+Dataset generation is optional and is not needed for normal validation or evaluation. On Windows it uses the offline System.Speech voice configured by `generate_audio.ps1`. **Passing `--overwrite` replaces generated V5 dataset files and the manifest**, so use it only when intentionally rebuilding the benchmark:
+
+```bat
+. .\sample_submissions_v5\generate_audio.ps1
+python sample_submissions_v5\generate_dataset.py --overwrite
+```
+
+The root-level `dataset_manifest.json` and `scripts/generate_synthetic_dataset.py` are legacy tooling retained for their existing unit tests. They are not the official dataset or its generator; use only the V5 manifest and helpers for evaluation.
 
 Run the real detector evaluation (loads models and transcribes videos):
 
@@ -124,7 +146,7 @@ The script writes detector reports and `evaluation_metrics.json`. In the final m
 python -m pytest -q
 python -m pytest tests\integration -q
 python -m pip check
-python scripts\validate_synthetic_dataset.py
+python sample_submissions_v5\validate_dataset.py
 ```
 
 The optional real embedding smoke test is separate and requires the model to be cached or downloadable:
@@ -138,4 +160,4 @@ No tests use paid APIs. Most ordinary tests use mocked or deterministic vectors 
 
 ## Project data and privacy
 
-Runtime input defaults to `data/sample_submissions/`; local references default to `data/reference_corpus/`; generated indexes and processed artifacts use `data/indexes/` and `data/processed/`; reports use `reports/`. Do not put private submissions, credentials, or model artifacts in source control. Similarity scores are review evidence, not automatic decisions.
+Runtime input defaults to `sample_submissions_v5/sample_submissions/`; local references default to `data/reference_corpus/`; generated indexes and processed artifacts use `data/indexes/` and `data/processed/`; reports use `reports/`. Do not put private submissions, credentials, or model artifacts in source control. Similarity scores are review evidence, not automatic decisions.

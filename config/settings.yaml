@@ -25,7 +25,7 @@ chunking:
   min_words: 1
 
 storage:
-  input_dir: data/sample_submissions
+  input_dir: sample_submissions_v5/sample_submissions
   index_dir: data/indexes
   processed_dir: data/processed
   reference_dir: data/reference_corpus

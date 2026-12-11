@@ -1,0 +1,316 @@
+{
+  "dataset": "AuthenIQ Synthetic Multimodal Benchmark v5",
+  "status": "passed",
+  "checks_passed": 24,
+  "checks_failed": 0,
+  "failed_checks": [],
+  "checks": {
+    "supported_file_inventory": {
+      "status": "passed",
+      "details": {
+        "expected_count": 13,
+        "actual_count": 13,
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    "format_counts": {
+      "status": "passed",
+      "details": {
+        "pdf": 5,
+        "docx": 5,
+        "mp4": 3
+      }
+    },
+    "pdf_submission_001_pilot_source.pdf": {
+      "status": "passed",
+      "details": {
+        "page_count": 8,
+        "words_per_page": [
+          96,
+          108,
+          113,
+          113,
+          121,
+          121,
+          123,
+          117
+        ]
+      }
+    },
+    "pdf_submission_002_pilot_paraphrase.pdf": {
+      "status": "passed",
+      "details": {
+        "page_count": 11,
+        "words_per_page": [
+          90,
+          100,
+          103,
+          109,
+          110,
+          101,
+          99,
+          104,
+          103,
+          109,
+          101
+        ]
+      }
+    },
+    "pdf_submission_003_cooling_roofs.pdf": {
+      "status": "passed",
+      "details": {
+        "page_count": 13,
+        "words_per_page": [
+          96,
+          105,
+          97,
+          106,
+          90,
+          109,
+          93,
+          97,
+          100,
+          93,
+          90,
+          94,
+          185
+        ]
+      }
+    },
+    "pdf_submission_004_llm_style.pdf": {
+      "status": "passed",
+      "details": {
+        "page_count": 15,
+        "words_per_page": [
+          98,
+          111,
+          96,
+          101,
+          101,
+          100,
+          101,
+          96,
+          95,
+          97,
+          100,
+          95,
+          94,
+          92,
+          171
+        ]
+      }
+    },
+    "intentional_empty_pdf": {
+      "status": "passed",
+      "details": {
+        "bytes": 0
+      }
+    },
+    "docx_submission_001_exact_copy.docx": {
+      "status": "passed",
+      "details": {
+        "paragraph_count": 24,
+        "word_count": 912,
+        "expected_pages_from_explicit_breaks": 8,
+        "explicit_page_breaks": 7
+      }
+    },
+    "docx_submission_002_pilot_paraphrase.docx": {
+      "status": "passed",
+      "details": {
+        "paragraph_count": 33,
+        "word_count": 1067,
+        "expected_pages_from_explicit_breaks": 11,
+        "explicit_page_breaks": 10
+      }
+    },
+    "docx_submission_003_rain_gardens.docx": {
+      "status": "passed",
+      "details": {
+        "paragraph_count": 24,
+        "word_count": 794,
+        "expected_pages_from_explicit_breaks": 8,
+        "explicit_page_breaks": 7
+      }
+    },
+    "docx_submission_004_repair_cafe.docx": {
+      "status": "passed",
+      "details": {
+        "paragraph_count": 24,
+        "word_count": 763,
+        "expected_pages_from_explicit_breaks": 8,
+        "explicit_page_breaks": 7
+      }
+    },
+    "docx_submission_005_seed_exchange.docx": {
+      "status": "passed",
+      "details": {
+        "paragraph_count": 24,
+        "word_count": 700,
+        "expected_pages_from_explicit_breaks": 8,
+        "explicit_page_breaks": 7
+      }
+    },
+    "exact_copy_pdf_docx": {
+      "status": "passed",
+      "details": {
+        "pdf_substantive_blocks": 24,
+        "docx_paragraphs": 24
+      }
+    },
+    "paraphrase_content_and_wording": {
+      "status": "passed",
+      "details": {
+        "shared_fact_anchors": {
+          "1,146": true,
+          "1,002": true,
+          "69 percent": true,
+          "91 percent": true
+        },
+        "exact_shared_blocks": []
+      }
+    },
+    "cross_modal_source_text": {
+      "status": "passed",
+      "details": {
+        "pdf_location": "PDF page 4, first paragraph",
+        "passage_matches_spoken_script": true
+      }
+    },
+    "faster_whisper_asr": {
+      "status": "passed",
+      "details": {
+        "model": "base, cpu, int8",
+        "transcript": "across 12 monitored roofs, white reflective membranes averaged 9 degrees cooler at midday than paired dark roofs, apartments with insulated ceilings also used less cooling energy during the hottest hours.",
+        "segments": [
+          {
+            "start": 0.0,
+            "end": 5.68
+          },
+          {
+            "start": 5.68,
+            "end": 11.04
+          },
+          {
+            "start": 11.04,
+            "end": 14.88
+          }
+        ],
+        "numeric_word_normalization": {
+          "12": "twelve",
+          "9": "nine"
+        }
+      }
+    },
+    "minilm_paraphrase_page_scores": {
+      "status": "passed",
+      "details": {
+        "model": "sentence-transformers/all-MiniLM-L6-v2 (local cached snapshot)",
+        "method": "cosine similarity of L2-normalized page embeddings; scores are descriptive, with no threshold applied",
+        "source_pdf_vs_paraphrase_pdf": [
+          0.7476,
+          0.6069,
+          0.5774,
+          0.6688,
+          0.8214,
+          0.7418,
+          0.7704,
+          0.5756
+        ],
+        "mean_source_pdf_vs_paraphrase_pdf": 0.6887,
+        "paraphrase_pdf_vs_paraphrase_docx": [
+          0.7558,
+          0.604,
+          0.7315,
+          0.6888,
+          0.8075,
+          0.82,
+          0.7912,
+          0.8302,
+          0.8665,
+          0.7909,
+          0.8467
+        ],
+        "mean_paraphrase_pdf_vs_paraphrase_docx": 0.7757
+      }
+    },
+    "mp4_pilot_readout.mp4": {
+      "status": "passed",
+      "details": {
+        "duration_seconds": 15.0,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "video_stream_count": 1,
+        "audio_stream_count": 1,
+        "decoded_video_frames": 150,
+        "decoded_audio_frames": 646,
+        "audio_non_silent": true
+      }
+    },
+    "mp4_rain_garden_brief.mp4": {
+      "status": "passed",
+      "details": {
+        "duration_seconds": 25.008005,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "video_stream_count": 1,
+        "audio_stream_count": 1,
+        "decoded_video_frames": 250,
+        "decoded_audio_frames": 1077,
+        "audio_non_silent": true
+      }
+    },
+    "mp4_tool_library_brief.mp4": {
+      "status": "passed",
+      "details": {
+        "duration_seconds": 30.0,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "video_stream_count": 1,
+        "audio_stream_count": 1,
+        "decoded_video_frames": 300,
+        "decoded_audio_frames": 1292,
+        "audio_non_silent": true
+      }
+    },
+    "manifest_inventory_matches": {
+      "status": "passed",
+      "details": {
+        "manifest_count": 13,
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    "offline_tts_scripts_match_manifest": {
+      "status": "passed",
+      "details": {
+        "pilot_readout.mp4": true,
+        "rain_garden_brief.mp4": true,
+        "tool_library_brief.mp4": true
+      }
+    },
+    "manifest_metadata_matches_files": {
+      "status": "passed",
+      "details": {
+        "sample_submissions/pdf/submission_001_pilot_source.pdf": true,
+        "sample_submissions/pdf/submission_002_pilot_paraphrase.pdf": true,
+        "sample_submissions/pdf/submission_003_cooling_roofs.pdf": true,
+        "sample_submissions/pdf/submission_004_llm_style.pdf": true,
+        "sample_submissions/pdf/submission_005_degraded.pdf": true,
+        "sample_submissions/docx/submission_001_exact_copy.docx": true,
+        "sample_submissions/docx/submission_002_pilot_paraphrase.docx": true,
+        "sample_submissions/docx/submission_003_rain_gardens.docx": true,
+        "sample_submissions/docx/submission_004_repair_cafe.docx": true,
+        "sample_submissions/docx/submission_005_seed_exchange.docx": true,
+        "sample_submissions/mp4/pilot_readout.mp4": true,
+        "sample_submissions/mp4/rain_garden_brief.mp4": true,
+        "sample_submissions/mp4/tool_library_brief.mp4": true
+      }
+    },
+    "no_accidental_exact_passages": {
+      "status": "passed",
+      "details": []
+    }
+  }
+}

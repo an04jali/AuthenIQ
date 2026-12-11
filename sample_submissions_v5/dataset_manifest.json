@@ -1,0 +1,434 @@
+{
+  "schema_version": "1.0",
+  "dataset_version": "5.0",
+  "dataset_name": "AuthenIQ Synthetic Multimodal Benchmark v5",
+  "description": "Fictional, authored-for-benchmark case studies designed to test exact, paraphrase and cross-modal detection with independent controls.",
+  "total_document_count": 13,
+  "counts": {
+    "pdf": 5,
+    "docx": 5,
+    "mp4": 3
+  },
+  "reproducibility": {
+    "generator": "generate_dataset.py",
+    "text_rendering": "PyMuPDF and python-docx with fixed source strings",
+    "speech": "Offline Windows System.Speech using Microsoft Zira Desktop at rate 0",
+    "video": "PyAV H.264/AAC, 10 fps, deterministic scene graphics",
+    "video_metadata": {
+      "pilot_readout.mp4": {
+        "duration_seconds": 15,
+        "speech_duration_seconds": 12.772,
+        "voice": "Microsoft Zira Desktop (Windows System.Speech, offline)"
+      },
+      "rain_garden_brief.mp4": {
+        "duration_seconds": 25,
+        "speech_duration_seconds": 19.676,
+        "voice": "Microsoft Zira Desktop (Windows System.Speech, offline)"
+      },
+      "tool_library_brief.mp4": {
+        "duration_seconds": 30,
+        "speech_duration_seconds": 23.25,
+        "voice": "Microsoft Zira Desktop (Windows System.Speech, offline)"
+      }
+    },
+    "note": "The spoken script is recorded in the manifest. H.264/AAC encoder versions may change byte-for-byte output while preserving content and timings."
+  },
+  "ground_truth": {
+    "exact_copy": [
+      {
+        "files": [
+          "pdf/submission_001_pilot_source.pdf",
+          "docx/submission_001_exact_copy.docx"
+        ],
+        "description": "DOCX 001 uses the same title, page headings and substantive paragraphs as PDF 001.",
+        "passage": "The fictional Larkspur food-recovery pilot began after four grocers on Alder Street reported discarding prepared meals at closing. Its eight-week trial connected each shop with one of two staffed community fridges. The design focused on safe, predictable handoffs rather than on collecting the largest possible volume.",
+        "locations": {
+          "submission_001_pilot_source.pdf": "page 1",
+          "submission_001_exact_copy.docx": "page 1"
+        }
+      }
+    ],
+    "paraphrase": [
+      {
+        "files": [
+          "pdf/submission_001_pilot_source.pdf",
+          "pdf/submission_002_pilot_paraphrase.pdf"
+        ],
+        "description": "The second report restates all eight core operational findings from the Larkspur food-recovery study in substantially different wording.",
+        "page_pairs": [
+          {
+            "source_page": 1,
+            "paraphrase_page": 1,
+            "description": "Equivalent operational findings and study facts, independently phrased on page 1."
+          },
+          {
+            "source_page": 2,
+            "paraphrase_page": 2,
+            "description": "Equivalent operational findings and study facts, independently phrased on page 2."
+          },
+          {
+            "source_page": 3,
+            "paraphrase_page": 3,
+            "description": "Equivalent operational findings and study facts, independently phrased on page 3."
+          },
+          {
+            "source_page": 4,
+            "paraphrase_page": 4,
+            "description": "Equivalent operational findings and study facts, independently phrased on page 4."
+          },
+          {
+            "source_page": 5,
+            "paraphrase_page": 5,
+            "description": "Equivalent operational findings and study facts, independently phrased on page 5."
+          },
+          {
+            "source_page": 6,
+            "paraphrase_page": 6,
+            "description": "Equivalent operational findings and study facts, independently phrased on page 6."
+          },
+          {
+            "source_page": 7,
+            "paraphrase_page": 7,
+            "description": "Equivalent operational findings and study facts, independently phrased on page 7."
+          },
+          {
+            "source_page": 8,
+            "paraphrase_page": 8,
+            "description": "Equivalent operational findings and study facts, independently phrased on page 8."
+          }
+        ]
+      },
+      {
+        "files": [
+          "pdf/submission_002_pilot_paraphrase.pdf",
+          "docx/submission_002_pilot_paraphrase.docx"
+        ],
+        "description": "DOCX 002 is an independent restatement of the same eight-page-group findings in the paraphrase report.",
+        "page_pairs": [
+          {
+            "source_page": 1,
+            "paraphrase_page": 1,
+            "description": "Equivalent operational findings and study facts, independently phrased on page 1."
+          },
+          {
+            "source_page": 2,
+            "paraphrase_page": 2,
+            "description": "Equivalent operational findings and study facts, independently phrased on page 2."
+          },
+          {
+            "source_page": 3,
+            "paraphrase_page": 3,
+            "description": "Equivalent operational findings and study facts, independently phrased on page 3."
+          },
+          {
+            "source_page": 4,
+            "paraphrase_page": 4,
+            "description": "Equivalent operational findings and study facts, independently phrased on page 4."
+          },
+          {
+            "source_page": 5,
+            "paraphrase_page": 5,
+            "description": "Equivalent operational findings and study facts, independently phrased on page 5."
+          },
+          {
+            "source_page": 6,
+            "paraphrase_page": 6,
+            "description": "Equivalent operational findings and study facts, independently phrased on page 6."
+          },
+          {
+            "source_page": 7,
+            "paraphrase_page": 7,
+            "description": "Equivalent operational findings and study facts, independently phrased on page 7."
+          },
+          {
+            "source_page": 8,
+            "paraphrase_page": 8,
+            "description": "Equivalent operational findings and study facts, independently phrased on page 8."
+          }
+        ]
+      }
+    ],
+    "cross_modal": [
+      {
+        "files": [
+          "pdf/submission_003_cooling_roofs.pdf",
+          "mp4/pilot_readout.mp4"
+        ],
+        "description": "The video reads the substantive finding from PDF 003 page 4 verbatim.",
+        "source_location": "PDF page 4, first paragraph",
+        "spoken_timestamp": "00:00:00.000–00:00:12.772",
+        "passage": "Across twelve monitored roofs, white reflective membranes averaged nine degrees cooler at midday than paired dark roofs; apartments with insulated ceilings also used less cooling energy during the hottest hours.",
+        "spoken_text": "Across twelve monitored roofs, white reflective membranes averaged nine degrees cooler at midday than paired dark roofs; apartments with insulated ceilings also used less cooling energy during the hottest hours."
+      }
+    ],
+    "ai_style_indicator": {
+      "file": "pdf/submission_004_llm_style.pdf",
+      "label": "deliberately uniform formal synthetic prose",
+      "authorship_status": "Unverified; this is a style-indicator case, not evidence of AI authorship."
+    },
+    "independent_negative_controls": [
+      "docx/submission_003_rain_gardens.docx",
+      "docx/submission_004_repair_cafe.docx",
+      "docx/submission_005_seed_exchange.docx",
+      "mp4/rain_garden_brief.mp4",
+      "mp4/tool_library_brief.mp4"
+    ],
+    "degraded_input": {
+      "file": "pdf/submission_005_degraded.pdf",
+      "condition": "zero-byte file",
+      "expected_handling": "graceful extraction failure without terminating a batch"
+    }
+  },
+  "quality_controls": {
+    "shared_assignment_boilerplate": "None. No repeated assignment prompt or benchmark disclaimer is inserted.",
+    "headers_and_footers": "No repeated document-wide text headers or footers are used.",
+    "negative_controls": "Independent original reports and video scripts have distinct settings, examples and vocabulary; only ordinary English overlap is expected.",
+    "ai_indicator": "The formal lighting report is deliberately uniform in style. Its authorship is synthetic and unverified; the label is not an authorship claim."
+  },
+  "files": [
+    {
+      "file_name": "submission_001_pilot_source.pdf",
+      "path": "sample_submissions/pdf/submission_001_pilot_source.pdf",
+      "format": "PDF",
+      "bytes": 12862,
+      "ground_truth_category": "original_food_recovery_source",
+      "description": "Eight-page original analysis of the Larkspur food-recovery trial.",
+      "expected_exact_matches": [
+        "docx/submission_001_exact_copy.docx"
+      ],
+      "expected_paraphrase_matches": [
+        "pdf/submission_002_pilot_paraphrase.pdf"
+      ],
+      "expected_cross_modal_matches": [],
+      "ai_style_indicator_sample": false,
+      "authorship_verified": null,
+      "is_original": true,
+      "is_degraded": false,
+      "page_count": 8,
+      "relationship_passage": "The fictional Larkspur food-recovery pilot began after four grocers on Alder Street reported discarding prepared meals at closing. Its eight-week trial connected each shop with one of two staffed community fridges. The design focused on safe, predictable handoffs rather than on collecting the largest possible volume."
+    },
+    {
+      "file_name": "submission_002_pilot_paraphrase.pdf",
+      "path": "sample_submissions/pdf/submission_002_pilot_paraphrase.pdf",
+      "format": "PDF",
+      "bytes": 17075,
+      "ground_truth_category": "deliberate_food_recovery_paraphrase",
+      "description": "Eleven-page substantively reworded account of the same trial and its measured outcomes.",
+      "expected_exact_matches": [],
+      "expected_paraphrase_matches": [
+        "pdf/submission_001_pilot_source.pdf",
+        "docx/submission_002_pilot_paraphrase.docx"
+      ],
+      "expected_cross_modal_matches": [],
+      "ai_style_indicator_sample": false,
+      "authorship_verified": null,
+      "is_original": false,
+      "is_degraded": false,
+      "page_count": 11,
+      "relationship_description": "See page-pair ground truth; corresponding findings are reworded rather than copied."
+    },
+    {
+      "file_name": "submission_003_cooling_roofs.pdf",
+      "path": "sample_submissions/pdf/submission_003_cooling_roofs.pdf",
+      "format": "PDF",
+      "bytes": 20943,
+      "ground_truth_category": "independent_cooling_roof_report_with_spoken_passage",
+      "description": "Thirteen-page independent thermal monitoring report; page 4 contains the only designated spoken finding.",
+      "expected_exact_matches": [],
+      "expected_paraphrase_matches": [],
+      "expected_cross_modal_matches": [
+        "mp4/pilot_readout.mp4"
+      ],
+      "ai_style_indicator_sample": false,
+      "authorship_verified": null,
+      "is_original": true,
+      "is_degraded": false,
+      "page_count": 13,
+      "relationship_passage": "Across twelve monitored roofs, white reflective membranes averaged nine degrees cooler at midday than paired dark roofs; apartments with insulated ceilings also used less cooling energy during the hottest hours.",
+      "relationship_location": "page 4, first paragraph"
+    },
+    {
+      "file_name": "submission_004_llm_style.pdf",
+      "path": "sample_submissions/pdf/submission_004_llm_style.pdf",
+      "format": "PDF",
+      "bytes": 23882,
+      "ground_truth_category": "uniform_formal_style_indicator_only",
+      "description": "Fifteen-page report about adaptive harbor lighting, written in deliberately uniform formal prose for a style-indicator test.",
+      "expected_exact_matches": [],
+      "expected_paraphrase_matches": [],
+      "expected_cross_modal_matches": [],
+      "ai_style_indicator_sample": true,
+      "authorship_verified": false,
+      "is_original": true,
+      "is_degraded": false,
+      "page_count": 15
+    },
+    {
+      "file_name": "submission_005_degraded.pdf",
+      "path": "sample_submissions/pdf/submission_005_degraded.pdf",
+      "format": "PDF",
+      "bytes": 0,
+      "ground_truth_category": "intentional_zero_byte_input",
+      "description": "Intentional empty PDF used to check graceful failure handling.",
+      "expected_exact_matches": [],
+      "expected_paraphrase_matches": [],
+      "expected_cross_modal_matches": [],
+      "ai_style_indicator_sample": false,
+      "authorship_verified": null,
+      "is_original": false,
+      "is_degraded": true
+    },
+    {
+      "file_name": "submission_001_exact_copy.docx",
+      "path": "sample_submissions/docx/submission_001_exact_copy.docx",
+      "format": "DOCX",
+      "bytes": 39411,
+      "ground_truth_category": "exact_copy_of_pilot_source",
+      "description": "Word copy of the title, headings and substantive text in the food-recovery source PDF.",
+      "expected_exact_matches": [
+        "pdf/submission_001_pilot_source.pdf"
+      ],
+      "expected_paraphrase_matches": [],
+      "expected_cross_modal_matches": [],
+      "ai_style_indicator_sample": false,
+      "authorship_verified": null,
+      "is_original": false,
+      "is_degraded": false,
+      "page_count": 8,
+      "page_count_basis": "one authored section per explicit page break; expected Word pagination",
+      "relationship_passage": "The fictional Larkspur food-recovery pilot began after four grocers on Alder Street reported discarding prepared meals at closing. Its eight-week trial connected each shop with one of two staffed community fridges. The design focused on safe, predictable handoffs rather than on collecting the largest possible volume."
+    },
+    {
+      "file_name": "submission_002_pilot_paraphrase.docx",
+      "path": "sample_submissions/docx/submission_002_pilot_paraphrase.docx",
+      "format": "DOCX",
+      "bytes": 39913,
+      "ground_truth_category": "deliberate_food_recovery_paraphrase",
+      "description": "Eleven-section restatement of the findings in the food-recovery paraphrase PDF.",
+      "expected_exact_matches": [],
+      "expected_paraphrase_matches": [
+        "pdf/submission_002_pilot_paraphrase.pdf"
+      ],
+      "expected_cross_modal_matches": [],
+      "ai_style_indicator_sample": false,
+      "authorship_verified": null,
+      "is_original": false,
+      "is_degraded": false,
+      "page_count": 11,
+      "page_count_basis": "one authored section per explicit page break; expected Word pagination",
+      "relationship_description": "See page-pair ground truth; corresponding findings are reworded rather than copied."
+    },
+    {
+      "file_name": "submission_003_rain_gardens.docx",
+      "path": "sample_submissions/docx/submission_003_rain_gardens.docx",
+      "format": "DOCX",
+      "bytes": 39181,
+      "ground_truth_category": "independent_original_rain_garden_report",
+      "description": "Independent report on a Marrow Lane rain garden.",
+      "expected_exact_matches": [],
+      "expected_paraphrase_matches": [],
+      "expected_cross_modal_matches": [],
+      "ai_style_indicator_sample": false,
+      "authorship_verified": null,
+      "is_original": true,
+      "is_degraded": false,
+      "page_count": 8,
+      "page_count_basis": "one authored section per explicit page break; expected Word pagination"
+    },
+    {
+      "file_name": "submission_004_repair_cafe.docx",
+      "path": "sample_submissions/docx/submission_004_repair_cafe.docx",
+      "format": "DOCX",
+      "bytes": 39111,
+      "ground_truth_category": "independent_original_repair_cafe_report",
+      "description": "Independent report about the Dockside Repair Table.",
+      "expected_exact_matches": [],
+      "expected_paraphrase_matches": [],
+      "expected_cross_modal_matches": [],
+      "ai_style_indicator_sample": false,
+      "authorship_verified": null,
+      "is_original": true,
+      "is_degraded": false,
+      "page_count": 8,
+      "page_count_basis": "one authored section per explicit page break; expected Word pagination"
+    },
+    {
+      "file_name": "submission_005_seed_exchange.docx",
+      "path": "sample_submissions/docx/submission_005_seed_exchange.docx",
+      "format": "DOCX",
+      "bytes": 38962,
+      "ground_truth_category": "independent_original_seed_exchange_report",
+      "description": "Independent report about the Juniper Steps Seed Exchange.",
+      "expected_exact_matches": [],
+      "expected_paraphrase_matches": [],
+      "expected_cross_modal_matches": [],
+      "ai_style_indicator_sample": false,
+      "authorship_verified": null,
+      "is_original": true,
+      "is_degraded": false,
+      "page_count": 8,
+      "page_count_basis": "one authored section per explicit page break; expected Word pagination"
+    },
+    {
+      "file_name": "pilot_readout.mp4",
+      "path": "sample_submissions/mp4/pilot_readout.mp4",
+      "format": "MP4",
+      "bytes": 186279,
+      "ground_truth_category": "spoken_cross_modal_source_passage",
+      "description": "Offline English speech reads the cooling-roof passage from PDF page 4.",
+      "expected_exact_matches": [],
+      "expected_paraphrase_matches": [],
+      "expected_cross_modal_matches": [
+        "pdf/submission_003_cooling_roofs.pdf"
+      ],
+      "ai_style_indicator_sample": false,
+      "authorship_verified": null,
+      "is_original": false,
+      "is_degraded": false,
+      "duration_seconds": 15,
+      "speech_duration_seconds": 12.772,
+      "voice": "Microsoft Zira Desktop (Windows System.Speech, offline)",
+      "spoken_text": "Across twelve monitored roofs, white reflective membranes averaged nine degrees cooler at midday than paired dark roofs; apartments with insulated ceilings also used less cooling energy during the hottest hours.",
+      "relationship_passage": "Across twelve monitored roofs, white reflective membranes averaged nine degrees cooler at midday than paired dark roofs; apartments with insulated ceilings also used less cooling energy during the hottest hours.",
+      "relationship_timestamp": "00:00:00.000–00:00:12.772"
+    },
+    {
+      "file_name": "rain_garden_brief.mp4",
+      "path": "sample_submissions/mp4/rain_garden_brief.mp4",
+      "format": "MP4",
+      "bytes": 267353,
+      "ground_truth_category": "independent_original_rain_garden_video",
+      "description": "Independent narrated rain-garden maintenance briefing.",
+      "expected_exact_matches": [],
+      "expected_paraphrase_matches": [],
+      "expected_cross_modal_matches": [],
+      "ai_style_indicator_sample": false,
+      "authorship_verified": null,
+      "is_original": true,
+      "is_degraded": false,
+      "duration_seconds": 25,
+      "speech_duration_seconds": 19.676,
+      "voice": "Microsoft Zira Desktop (Windows System.Speech, offline)",
+      "spoken_text": "After a heavy storm, check whether leaves or street grit have covered the rain garden inlet. Clear loose debris by hand, then look for water still pooled the next morning. Keep the planted basin intact, record what you observed, and contact the parks crew if drainage remains slow or stones have shifted."
+    },
+    {
+      "file_name": "tool_library_brief.mp4",
+      "path": "sample_submissions/mp4/tool_library_brief.mp4",
+      "format": "MP4",
+      "bytes": 328035,
+      "ground_truth_category": "independent_original_tool_library_video",
+      "description": "Independent narrated tool-lending library briefing.",
+      "expected_exact_matches": [],
+      "expected_paraphrase_matches": [],
+      "expected_cross_modal_matches": [],
+      "ai_style_indicator_sample": false,
+      "authorship_verified": null,
+      "is_original": true,
+      "is_degraded": false,
+      "duration_seconds": 30,
+      "speech_duration_seconds": 23.25,
+      "voice": "Microsoft Zira Desktop (Windows System.Speech, offline)",
+      "spoken_text": "At the Alder Quay Tool Library, residents borrow drills, pruning shears and repair kits for short home projects. Each return is checked for a cracked handle, missing guard or dull blade before the next checkout. A volunteer records maintenance needs, sets unsafe equipment aside, and helps borrowers choose the right tool without assuming prior experience."
+    }
+  ]
+}

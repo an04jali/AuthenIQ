@@ -18,11 +18,13 @@ from src.evaluation.metrics import BinaryMetrics, calculate_binary_metrics, cano
 from src.pipeline.integrity_pipeline import IntegrityPipeline
 
 
-def _declared_pairs(manifest: dict[str, Any], field: str) -> set[tuple[str, str]]:
-    pairs = set()
-    for item in manifest["files"]:
-        for relationship in item.get(field, []):
-            pairs.add(canonical_pair(item["file_name"], relationship["file_name"]))
+def _declared_pairs(manifest: dict[str, Any], category: str) -> set[tuple[str, str]]:
+    """Read pair ground truth from the v5 manifest's grouped structure."""
+    pairs: set[tuple[str, str]] = set()
+    for relationship in manifest["ground_truth"].get(category, []):
+        paths = relationship.get("files", [])
+        if len(paths) == 2:
+            pairs.add(canonical_pair(Path(paths[0]).name, Path(paths[1]).name))
     return pairs
 
 
@@ -62,11 +64,12 @@ def _resolve_output_directory(output_dir: str | Path) -> Path:
 
 def evaluate(output_dir: str | Path, *, include_videos: bool = True) -> dict[str, Any]:
     destination = _resolve_output_directory(output_dir)
-    manifest = json.loads((ROOT / "dataset_manifest.json").read_text(encoding="utf-8"))
+    dataset_root = ROOT / "sample_submissions_v5"
+    manifest = json.loads((dataset_root / "dataset_manifest.json").read_text(encoding="utf-8"))
     input_files = [
-        ROOT / "sample_submissions" / item["file_type"] / item["file_name"]
+        dataset_root / item["path"]
         for item in manifest["files"]
-        if include_videos or item["file_type"] != "mp4"
+        if include_videos or item["format"].lower() != "mp4"
     ]
     config = load_project_config()
     settings = config["settings"]
@@ -110,16 +113,16 @@ def evaluate(output_dir: str | Path, *, include_videos: bool = True) -> dict[str
     manifest_by_name = {item["file_name"]: item for item in manifest["files"]}
     valid_written = {
         name for name in successful_files
-        if manifest_by_name[name]["file_type"] in {"pdf", "docx"}
+        if manifest_by_name[name]["format"].lower() in {"pdf", "docx"}
     }
     valid_videos = {
         name for name in successful_files
-        if manifest_by_name[name]["file_type"] == "mp4"
+        if manifest_by_name[name]["format"].lower() == "mp4"
     }
 
-    exact_all = _declared_pairs(manifest, "expected_exact_matches")
-    paraphrase_all = _declared_pairs(manifest, "expected_paraphrase_matches")
-    cross_all = _declared_pairs(manifest, "expected_cross_modal_matches")
+    exact_all = _declared_pairs(manifest, "exact_copy")
+    paraphrase_all = _declared_pairs(manifest, "paraphrase")
+    cross_all = _declared_pairs(manifest, "cross_modal")
     exact_truth = {pair for pair in exact_all if set(pair) <= valid_written}
     paraphrase_truth = {pair for pair in paraphrase_all if set(pair) <= valid_written}
     cross_truth = {pair for pair in cross_all if set(pair) & valid_written and set(pair) & valid_videos and set(pair) <= valid_written | valid_videos}

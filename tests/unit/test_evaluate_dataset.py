@@ -13,12 +13,15 @@ import scripts.evaluate_dataset as evaluation
 def project_root(tmp_path, monkeypatch):
     root = tmp_path / "project"
     root.mkdir()
+    dataset_root = root / "sample_submissions_v5"
+    dataset_root.mkdir()
     manifest = {
         "dataset_name": "Path validation test",
         "counts": {"total_files": 0},
         "files": [],
+        "ground_truth": {"exact_copy": [], "paraphrase": [], "cross_modal": []},
     }
-    (root / "dataset_manifest.json").write_text(
+    (dataset_root / "dataset_manifest.json").write_text(
         json.dumps(manifest), encoding="utf-8"
     )
     monkeypatch.setattr(evaluation, "ROOT", root)
